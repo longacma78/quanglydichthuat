@@ -1,0 +1,6 @@
+{
+  "name": "DịchHồSơ — Quản lý hồ sơ dịch thuật",
+  "description": "Nền tảng quản lý hồ sơ dịch thuật với ngôn ngữ nguồn/đích, phân tích văn bản, quy tắc hạn chế, quản lý phiên bản dịch và RESTful API chuẩn MVC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
