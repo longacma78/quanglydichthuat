@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "DịchHồSơ — Quản lý hồ sơ dịch thuật",
+  "short_name": "DịchHồSơ",
+  "description": "Gửi yêu cầu dịch, tra cứu tiến độ và quản lý hồ sơ dịch thuật trực tiếp trên điện thoại Android và iPhone.",
+  "theme_color": "#1E3A5F",
+  "background_color": "#0C1118",
+  "display": "standalone",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "start_url": "/",
+  "scope": "/",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
