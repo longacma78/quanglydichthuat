@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "DịchHồSơ — Translation Dossier REST API",
+    "description": "Postman Collection v2.1 kiểm thử hệ thống quản lý hồ sơ dịch thuật (Node.js + Express MVC).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "dossierId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth — Khởi tạo phiên dùng thử",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/demo"
+      }
+    },
+    {
+      "name": "Auth — Đăng nhập",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"your-password\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Dashboard — Thống kê tổng hợp",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/dashboard"
+      }
+    },
+    {
+      "name": "Languages — Danh sách ngôn ngữ",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/languages"
+      }
+    },
+    {
+      "name": "Dossiers — Danh sách hồ sơ cần dịch",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/dossiers?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Constraints — Kiểm thử quy tắc",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceText\": \"Welcome {{user_name}}\",\n  \"translatedText\": \"Chào mừng {{user_name}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/constraints/test"
+      }
+    },
+    {
+      "name": "Versions — Danh sách phiên bản dịch",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/versions"
+      }
+    },
+    {
+      "name": "Security — Thiếu token trả 401",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/dossiers"
+      }
+    },
+    {
+      "name": "Error — Sai ID trả 404",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/dossiers/invalid-id"
+      }
+    }
+  ]
+}
