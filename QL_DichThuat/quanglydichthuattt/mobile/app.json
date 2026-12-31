@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "DịchHồSơ",
+    "slug": "dichhoso-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F8FAFC",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dichhoso.mobile"
+    },
+    "android": {
+      "package": "com.dichhoso.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "color": "#0D9488"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "DịchHồSơ cần quyền truy cập ảnh để đính kèm hình chụp tài liệu tham chiếu.",
+          "cameraPermission": "DịchHồSơ cần quyền camera để chụp nhanh tài liệu cần dịch thuật."
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "https://quanglydichthuat.onrender.com"
+    }
+  }
+}
